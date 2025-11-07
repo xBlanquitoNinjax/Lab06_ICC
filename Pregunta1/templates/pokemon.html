@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ nombre }} - Información</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>{{ nombre }}</h1>
+        
+        <div class="pokemon-info">
+            <div class="section">
+                <h2>Tipos</h2>
+                <div class="types">
+                    {% for tipo in tipos %}
+                    <span class="type {{ tipo }}">{{ tipo.upper() }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="section">
+                <h2>Movimientos</h2>
+                <ul class="moves">
+                    {% for movimiento in movimientos %}
+                    <li>{{ movimiento.replace('-', ' ').title() }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+            
+            <div class="section">
+                <h2>Imágenes</h2>
+                <div class="images">
+                    {% if frente_default %}
+                    <div class="image-group">
+                        <h3>Frente</h3>
+                        <img src="{{ frente_default }}" alt="{{ nombre }} frente normal">
+                        {% if frente_shiny %}
+                        <img src="{{ frente_shiny }}" alt="{{ nombre }} frente shiny">
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                    
+                    {% if espalda_default %}
+                    <div class="image-group">
+                        <h3>Espalda</h3>
+                        <img src="{{ espalda_default }}" alt="{{ nombre }} espalda normal">
+                        {% if espalda_shiny %}
+                        <img src="{{ espalda_shiny }}" alt="{{ nombre }} espalda shiny">
+                        {% endif %}
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+        
+        <a href="/" class="back-button">Buscar otro Pokémon</a>
+    </div>
+</body>
+</html>

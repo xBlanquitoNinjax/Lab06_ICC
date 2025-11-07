@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Pokémon</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Buscador de Pokémon</h1>
+        
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        <form action="/buscar_pokemon" method="POST" class="search-form">
+            <input type="text" name="pokemon" placeholder="Ingresa el nombre de un Pokémon" required>
+            <button type="submit">Buscar</button>
+        </form>
+        
+        <div class="examples">
+            <p>Ejemplos: pikachu, charizard, bulbasaur, squirtle</p>
+        </div>
+    </div>
+</body>
+</html>

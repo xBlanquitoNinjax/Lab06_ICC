@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Descargador de Videos</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎬 Descargador de Videos</h1>
+        
+        {% if error %}
+        <div class="error">
+            {{ error }}
+        </div>
+        {% endif %}
+        
+        {% if success %}
+        <div class="success">
+            {{ success }}
+            {% if archivo %}
+            <br>
+            <a href="{{ url_for('descargar_archivo', nombre_archivo=archivo) }}" class="download-link">
+                📥 Hacer clic aquí para descargar el archivo
+            </a>
+            {% endif %}
+        </div>
+        {% endif %}
+        
+        <form action="/procesar_descarga" method="POST" class="download-form">
+            <input type="url" name="url" placeholder="Ingresa la URL del video (YouTube, Instagram, TikTok)" required>
+            <button type="submit">⬇️ Descargar Video</button>
+        </form>
+        
+        <div class="platform-info">
+            <h3>📱 Plataformas Soportadas</h3>
+            <div class="platforms">
+                <div class="platform youtube">
+                    <h4>🎥 YouTube</h4>
+                    <p><strong>Formato:</strong> https://www.youtube.com/watch?v=CODIGO</p>
+                    <p><strong>Ejemplo:</strong> https://www.youtube.com/watch?v=dQw4w9WgXcQ</p>
+                </div>
+                
+                <div class="platform instagram">
+                    <h4>📷 Instagram</h4>
+                    <p><strong>Formato:</strong> https://www.instagram.com/p/CODIGO/</p>
+                    <p><strong>Ejemplo:</strong> https://www.instagram.com/p/CABCD12345/</p>
+                </div>
+                
+                <div class="platform tiktok">
+                    <h4>🎵 TikTok</h4>
+                    <p><strong>Formato:</strong> https://www.tiktok.com/@usuario/video/CODIGO</p>
+                    <p><strong>Ejemplo:</strong> https://www.tiktok.com/@usuario/video/123456789</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="instructions">
+            <h3>💡 Cómo Usar</h3>
+            <ol>
+                <li>📋 Copia la URL del video</li>
+                <li>📝 Pégala en el campo de arriba</li>
+                <li>🚀 Haz clic en "Descargar Video"</li>
+                <li>⏳ Espera a que se procese</li>
+                <li>📥 Descarga el archivo resultante</li>
+            </ol>
+        </div>
+        
+        <div class="notes">
+            <h3>⚠️ Notas Importantes</h3>
+            <ul>
+                <li>Algunos videos de TikTok pueden tener problemas técnicos</li>
+                <li>Solo funcionan videos públicos</li>
+                <li>La descarga puede tardar unos segundos</li>
+            </ul>
+        </div>
+        
+        <div class="actions">
+            <a href="/limpiar_descargas" class="clean-button">🧹 Limpiar Descargas Anteriores</a>
+        </div>
+    </div>
+</body>
+</html>
